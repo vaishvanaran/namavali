@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>பூஜாநிதி — புதிய முகவரி · Pujanidhi has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pujanidhi.arsheyam.org/">
+<style>body{font-family:system-ui,sans-serif;background:#faf6ef;color:#3a2a1a;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}a{color:#9b1c1c;font-size:1.2em}</style>
+<script>
+// Pujanidhi moved to https://pujanidhi.arsheyam.org/ (2026-12-05).
+// Carry this browser's saved data (favourites, lists, notes, settings) along in the URL fragment,
+// which is never sent to any server, and remove the old offline copy of the app.
+(function () {
+  var d = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^nv-/.test(k)) d[k] = localStorage.getItem(k); } } catch (e) { d = {}; }
+  var q = new URLSearchParams(), h = location.hash.replace(/^#/, "");
+  if (Object.keys(d).length) q.set("mig", JSON.stringify(d));
+  if (h) q.set("to", h);
+  var go = function () { location.replace("https://pujanidhi.arsheyam.org/" + (String(q) ? "#" + String(q) : "")); };
+  try {
+    var p = [];
+    if (navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    if (window.caches) p.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+    Promise.all(p).then(go, go); setTimeout(go, 1500);
+  } catch (e) { go(); }
+})();
+</script></head>
+<body><p>பூஜாநிதி புதிய முகவரிக்கு மாறியுள்ளது<br>Pujanidhi has moved to<br><a href="https://pujanidhi.arsheyam.org/">pujanidhi.arsheyam.org</a></p></body></html>
